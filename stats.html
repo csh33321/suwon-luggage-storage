@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>방문자 통계 · 행리단길 짐보관</title>
+<style>
+body{margin:0;background:#10181f;color:#e8edf1;font:16px/1.5 system-ui,-apple-system,"Malgun Gothic",sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:28px 0 10px;color:#9fb0bd;font-weight:600}
+.sub{color:#9fb0bd;font-size:13px;margin:0}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.k div{background:#18232c;border:1px solid #26343f;border-radius:10px;padding:10px 8px;text-align:center}
+.k b{display:block;font-size:22px;color:#f07a1e;font-variant-numeric:tabular-nums}.k span{font-size:12px;color:#9fb0bd}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td{padding:4px 0;font-size:14px;border-bottom:1px solid #1c2831}
+td.d{width:92px;color:#9fb0bd;white-space:nowrap}td.n{width:44px;text-align:right;padding-right:10px}
+.bar{height:12px;background:#f07a1e;border-radius:3px;min-width:0}
+.we td.d{color:#e8a36b}
+a{color:#f07a1e}
+</style></head><body><main>
+<h1>방문자 통계</h1>
+<p class="sub">하루 방문자 수(같은 기기는 하루 한 번만 집계, 한국 시간 기준). <span id="st">불러오는 중…</span></p>
+<div class="k"><div><b id="k0">–</b><span>오늘</span></div><div><b id="k1">–</b><span>어제</span></div><div><b id="k7">–</b><span>최근 7일</span></div><div><b id="kt">–</b><span>누적</span></div></div>
+<h2>언어별 누적</h2><table id="lg"></table>
+<h2>최근 28일</h2><table id="dy"></table>
+<p class="sub" style="margin-top:24px"><a href="./?nc">내 기기는 집계에서 빼기</a> (사장님·직원 폰에서 한 번만 누르면 됩니다)</p>
+</main><script>
+(function(){var B="https://abacus.jasoncameron.dev/get/suwon-luggage/",W="일월화수목금토";
+function get(k){return fetch(B+k,{cache:"no-store"}).then(function(r){return r.status==404?{value:0}:r.json()}).then(function(j){return +j.value||0});}
+function row(t,label,n,max,cls){var r=t.insertRow();if(cls)r.className=cls;var a=r.insertCell();a.className="d";a.textContent=label;var b=r.insertCell();b.className="n";b.textContent=n;var c=r.insertCell();var d=document.createElement("div");d.className="bar";d.style.width=(max?Math.round(n/max*100):0)+"%";c.appendChild(d);}
+var days=[],now=Date.now()+324e5;for(var i=0;i<28;i++){var t=new Date(now-i*864e5);days.push({k:"d"+t.toISOString().slice(0,10).replace(/-/g,""),l:(t.getUTCMonth()+1)+"/"+t.getUTCDate()+" ("+W[t.getUTCDay()]+")",we:t.getUTCDay()==0||t.getUTCDay()==6});}
+var L=[["en","영어"],["ja","일본어"],["zh","중국어"],["ko","한국어"],["th","태국어"],["vi","베트남어"],["id","인도네시아어"]];
+var jobs=[["total"]].concat(L.map(function(x){return["lang-"+x[0]]}),days.map(function(d){return[d.k]})),res={},i=0,fail=0;
+function next(){if(i>=jobs.length){draw();document.getElementById("st").textContent=fail?"일부 값을 못 불러왔습니다. 새로고침해 주세요.":"";return;}
+var k=jobs[i++][0];get(k).then(function(v){res[k]=v},function(){fail++;res[k]=0}).then(function(){if(i%6==0||i<9)draw();setTimeout(next,380);});}
+function draw(){var s7=0;days.forEach(function(d,j){if(j<7)s7+=res[d.k]||0;});
+document.getElementById("k0").textContent=res[days[0].k]==null?"–":res[days[0].k];document.getElementById("k1").textContent=res[days[1].k]==null?"–":res[days[1].k];
+document.getElementById("k7").textContent=res[days[6].k]==null?"–":s7;document.getElementById("kt").textContent=res.total==null?"–":res.total;
+var lg=document.getElementById("lg");lg.innerHTML="";var m=Math.max.apply(0,L.map(function(x){return res["lang-"+x[0]]||0}));L.forEach(function(x){row(lg,x[1],res["lang-"+x[0]]||0,m);});
+var dy=document.getElementById("dy");dy.innerHTML="";m=Math.max.apply(0,days.map(function(d){return res[d.k]||0}));days.forEach(function(d){if(res[d.k]!=null)row(dy,d.l,res[d.k],m,d.we?"we":"");});}
+next();})();
+</script></body></html>
