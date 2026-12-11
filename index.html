@@ -218,5 +218,8 @@ c.innerHTML='<span class="st st-'+v+'">'+m.getAttribute("data-"+v)+"</span>";});
 m.querySelector(".cnth").textContent=m.getAttribute("data-now");
 var a=m.querySelector(".asof");a.textContent=m.getAttribute("data-upd")+" "+hm;a.hidden=false;
 if(any)m.querySelector(".live").hidden=false;if(d.u){var U=d.u;[].forEach.call(m.querySelectorAll(".map .c"),function(c){var n=parseInt(c.textContent,10);if(n)c.classList.toggle("used",U.indexOf(n)>=0);});[].forEach.call(m.querySelectorAll("[data-size]"),function(c){var s=c.querySelector(".st");if(s)s.textContent+=" · "+m.querySelectorAll(".map .c.c"+c.getAttribute("data-size")+":not(.used)").length;});var lg=m.querySelector(".lg");if(!lg){lg=document.createElement("p");lg.className="lg";m.querySelector(".map").insertAdjacentElement("afterend",lg);}lg.innerHTML='<span class="c used sw"></span>'+({en:"In use",ja:"使用中",zh:"使用中",ko:"사용 중",th:"ใช้งานอยู่",vi:"Đang dùng",id:"Terpakai"})[m.getAttribute("data-lang")]+" "+U.length+" / 57";}});}).catch(function(){});})();
+(function(){try{if(!/\.github\.io$/.test(location.hostname))return;if(/[?&]nc\b/.test(location.search))localStorage.setItem("nc","1");if(localStorage.getItem("nc")||/bot|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent))return;
+var k=new Date(Date.now()+324e5).toISOString().slice(0,10).replace(/-/g,"");if(localStorage.getItem("vd")==k)return;localStorage.setItem("vd",k);
+["d"+k,"total","lang-"+document.documentElement.getAttribute("data-l")].forEach(function(x){fetch("https://abacus.jasoncameron.dev/hit/suwon-luggage/"+x,{keepalive:true}).catch(function(){});});}catch(e){}})();
 </script>
 </body></html>
